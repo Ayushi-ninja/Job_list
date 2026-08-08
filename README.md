@@ -2,46 +2,64 @@
 
 Mobile-first job list built with Expo / React Native for the assessment brief.
 
-## How to run
+## How to run the project
+
+1. Install dependencies:
 
 ```bash
 npm install
+```
+
+2. Start the app:
+
+```bash
 npx expo start
 ```
 
-Optional smoke check (filters/sort/imperfect data):
+3. Open it:
+
+- press `w` for web, or
+- scan the QR code with Expo Go on a phone
+
+To check the **375px** requirement, open the web version and resize the browser to 375px wide. Confirm there is no horizontal scrolling on the job list.
+
+Optional smoke check for filters, sort, and imperfect-data handling:
 
 ```bash
 node scripts/assessment-smoke.js
 ```
 
-Then:
+## Decisions I made while implementing
 
-- press `w` for web, or
-- scan the QR code with Expo Go on a phone
+- **Data loading:** I imported `data/jobs.json` directly instead of adding an API. The brief allows either approach, and a local import keeps setup fast and reliable for reviewers.
+- **Filtering:** Chips are independent toggles (H1B Sponsor, Remote, New Grad, $120k+). They combine with AND logic so results stay predictable.
+- **Imperfect data:** Production-like records are incomplete (e.g. missing `work_mode`, null `salary_min`). I chose not to invent values:
+  - Remote only matches jobs where `work_mode` is explicitly `"Remote"`.
+  - `$120k+` only includes jobs with a known numeric `salary_min >= 120000`.
+  - Cards show clear fallbacks (`Untitled Position`, `Salary not disclosed`, `Match unavailable`) instead of blank or misleading UI.
+- **Empty state:** Filters stay visible when no results match, so users can recover without restarting the app.
+- **Sorting:** The list is always sorted by highest `match_score` first.
+- **Structure:** Kept state local with React hooks (`useState` / `useMemo`) and small presentational components (`JobCard`, `FilterChip`). That was enough for this scope and stayed easy to explain.
+- **Mobile-first layout:** Cards use wrapping/shrinking text so title, salary, and badge remain usable at 375px width.
 
-For a quick 375px check, open the web version and resize the browser to 375px wide.
+## What I intentionally left out (time constraint)
 
-## What’s included
+Given the 3-hour cap, I deliberately skipped work that the brief says is not graded or that would mostly add polish:
 
-- Loads 200 jobs from `data/jobs.json`
-- Filter chips: **H1B Sponsor**, **Remote**, **New Grad**, **$120k+**
-- Job cards show title, company, location, salary, match score, and an **AI Tailored** badge
-- Sorted by highest match score first
-- Distinct **loading**, **empty**, and **error** states
-- Safe handling for imperfect fields (missing `work_mode`, `salary_min`, etc.)
+- Visual design polish and custom branding/icons
+- A backend/API in front of `jobs.json`
+- A full test suite or extra state-management library
+- Persistence of selected filters
+- Deep salary-string parsing when `salary_min` is missing
+- Accessibility pass beyond basic readable UI
 
-## What I would do next with more time
+I prioritized correct filtering/sorting, distinct loading/empty/error states, and honest handling of imperfect data.
 
-- Persist selected filters across reloads
-- Add pull-to-refresh and a clearer “clear filters” control
-- Improve salary parsing when `salary_min` is missing but the salary string is present
-- Add basic accessibility labels for chips and cards
-- Light automated checks for filter + sort behavior on imperfect records
+## What I would work on next with more time
 
-## What I intentionally chose not to do (and why)
-
-- **Visual design polish** — the brief says styling is not graded; I kept the UI functional and readable at 375px instead
-- **API layer** — local JSON import is allowed and keeps the app simple to run
-- **Tests / state-management library** — not graded; React state + `useMemo` was enough for this scope
-- **Custom app icons / splash artwork** — removed broken image references so the app starts cleanly without shipping unused branding assets
+- Persist filter selections across reloads
+- Add pull-to-refresh and a one-tap “Clear filters” control
+- Parse salary strings as a fallback when `salary_min` is missing, without guessing incorrectly
+- Improve accessibility labels for chips and cards
+- Expand automated coverage around filter combinations and edge-case records
+- Light performance tuning if the list grows beyond a few hundred jobs
