@@ -1,50 +1,47 @@
-# Welcome to your Expo app 👋
+# JobList54
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile-first job list built with Expo / React Native for the assessment brief.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## How to run
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Optional smoke check (filters/sort/imperfect data):
 
-## Learn more
+```bash
+node scripts/assessment-smoke.js
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Then:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- press `w` for web, or
+- scan the QR code with Expo Go on a phone
 
-## Join the community
+For a quick 375px check, open the web version and resize the browser to 375px wide.
 
-Join our community of developers creating universal apps.
+## What’s included
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Loads 200 jobs from `data/jobs.json`
+- Filter chips: **H1B Sponsor**, **Remote**, **New Grad**, **$120k+**
+- Job cards show title, company, location, salary, match score, and an **AI Tailored** badge
+- Sorted by highest match score first
+- Distinct **loading**, **empty**, and **error** states
+- Safe handling for imperfect fields (missing `work_mode`, `salary_min`, etc.)
+
+## What I would do next with more time
+
+- Persist selected filters across reloads
+- Add pull-to-refresh and a clearer “clear filters” control
+- Improve salary parsing when `salary_min` is missing but the salary string is present
+- Add basic accessibility labels for chips and cards
+- Light automated checks for filter + sort behavior on imperfect records
+
+## What I intentionally chose not to do (and why)
+
+- **Visual design polish** — the brief says styling is not graded; I kept the UI functional and readable at 375px instead
+- **API layer** — local JSON import is allowed and keeps the app simple to run
+- **Tests / state-management library** — not graded; React state + `useMemo` was enough for this scope
+- **Custom app icons / splash artwork** — removed broken image references so the app starts cleanly without shipping unused branding assets
