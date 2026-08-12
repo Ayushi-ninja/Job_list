@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet } from "react-native";
+"use client";
 
 type FilterChipProps = {
   title: string;
@@ -12,47 +12,13 @@ export default function FilterChip({
   onPress,
 }: FilterChipProps) {
   return (
-    <Pressable
-      onPress={onPress}
-      style={[
-        styles.chip,
-        selected && styles.selectedChip,
-      ]}
+    <button
+      type="button"
+      onClick={onPress}
+      className={`chip${selected ? " chip-selected" : ""}`}
+      aria-pressed={selected}
     >
-      <Text
-        style={[
-          styles.text,
-          selected && styles.selectedText,
-        ]}
-      >
-        {title}
-      </Text>
-    </Pressable>
+      {title}
+    </button>
   );
 }
-
-const styles = StyleSheet.create({
-  chip: {
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "#D1D5DB",
-    backgroundColor: "#FFFFFF",
-    marginRight: 10,
-  },
-
-  selectedChip: {
-    backgroundColor: "#2563EB",
-    borderColor: "#2563EB",
-  },
-
-  text: {
-    color: "#374151",
-    fontWeight: "600",
-  },
-
-  selectedText: {
-    color: "#FFFFFF",
-  },
-});

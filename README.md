@@ -1,28 +1,28 @@
 # JobList54
 
-Mobile-first job list (Expo / React Native) using the provided `jobs.json` data.
+Mobile-first job list built with **Next.js**, using the provided `jobs.json` data.
 
 ## How to run the project
 
 ```bash
 npm install
-npx expo start
+npm run dev
 ```
 
-Then press `w` for web, or scan the QR code with Expo Go.
+Open [http://localhost:3000](http://localhost:3000).
 
-To verify the 375px layout, open web and resize the browser to 375px wide.
+To verify the 375px layout, resize the browser to 375px wide and confirm there is no horizontal scrolling.
 
 Optional check:
 
 ```bash
-node scripts/assessment-smoke.js
+npm run smoke
 ```
 
 ## What I would do next with more time
 
 - Persist selected filters across reloads
-- Add pull-to-refresh and a “Clear filters” action
+- Add a “Clear filters” action
 - Parse salary strings when `salary_min` is missing, without guessing incorrectly
 - Improve accessibility labels for chips and cards
 - Expand automated coverage for filter combinations and imperfect records
