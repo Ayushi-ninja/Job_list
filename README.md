@@ -1,5 +1,7 @@
 # JobList54
 
+live demo : joblist1.netlify.app
+
 Mobile-first job list built with **Next.js**, using the provided `jobs.json` data.
 
 ## How to run the project
